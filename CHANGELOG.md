@@ -8,4 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Initial package scaffold from the `everything-laravel-rust` template.
+- Outlets in `jeruk_outlets` and registers in `jeruk_registers`.
+- Shifts in `jeruk_shifts`, denomination counts in `jeruk_cash_counts`, and cash
+  movements in `jeruk_cash_movements`.
+- `Outlets::create`, `open_register`, `open_shift`, `record_cash`, and `close_shift`.
+- One open shift per register, enforced under a register row lock.
+- Cash reconciliation with `expected_cash`, `counted_cash`, and `difference`.

@@ -1,6 +1,8 @@
 # jeruknipis-laravel
 
-`jeruknipis-laravel` menyediakan outlets, registers, shifts, and cash counts untuk aplikasi Laravel for Rust.
+`jeruknipis-laravel` menyediakan outlet, register, shift, dan kas untuk aplikasi
+Laravel for Rust. Package ini menyimpan uang sebagai integer minor unit dan tidak
+mengetahui order atau pembayaran.
 
 Provider `JerukNipisServiceProvider` mendaftarkan migrasi package. Daftarkan provider
 di aplikasi:
@@ -14,4 +16,15 @@ let app = Application::configure()
         providers.add(JerukNipisServiceProvider);
     })
     .create();
+```
+
+`Outlets` adalah service tanpa state:
+
+```rust
+use jeruknipis_laravel::{NewOutlet, Outlets};
+
+let outlets = Outlets::new();
+let outlet = outlets
+    .create(NewOutlet::new("kemang", "Kemang", "Asia/Jakarta", "IDR"))
+    .await?;
 ```

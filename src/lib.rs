@@ -1,7 +1,9 @@
 //! Outlets, registers, shifts, and cash counts for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! [`JerukNipisServiceProvider`] registers the package's migrations. Register it in
-//! your application:
+//! Outlets live in `jeruk_outlets`, registers in `jeruk_registers`, shifts in
+//! `jeruk_shifts`, denomination counts in `jeruk_cash_counts`, and cash movements
+//! in `jeruk_cash_movements`. [`Outlets`] creates outlets and registers, opens
+//! shifts, records cash, and closes shifts with a cash reconciliation.
 //!
 //! ```no_run
 //! use laravel::Application;
@@ -14,6 +16,14 @@
 //!     .create();
 //! ```
 
+mod error;
+mod models;
 mod provider;
+mod services;
+mod support;
 
+pub use error::{JerukError, JerukResult};
+pub use models::{CashCount, CashCountKind, CashMovement, CashMovementKind, Outlet, Register, Shift, ShiftStatus};
 pub use provider::JerukNipisServiceProvider;
+pub use services::outlets::Outlets;
+pub use support::{NewCashMovement, NewOutlet, NewRegister, OpenShift, ShiftSummary};

@@ -6,9 +6,42 @@ Package Laravel for Rust untuk outlet, register, shift, dan kas.
 - Provider: `JerukNipisServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
+## Tipe
+
+- `Outlet`, `Register`, `Shift`, `CashCount`, `CashMovement`.
+- `ShiftStatus` (`Open`, `Closed`).
+- `CashCountKind` (`Opening`, `Closing`, `Spot`).
+- `CashMovementKind` (`Sale`, `Refund`, `Payout`, `Drop`, `Float`).
+- `NewOutlet`, `NewRegister`, `OpenShift`, `NewCashMovement`, `ShiftSummary`.
+- `Outlets`, `JerukError`.
+
+## Aturan
+
+- Key outlet unik global; key register unik per outlet.
+- Tarif pajak dan service charge adalah basis poin `0..=10000`.
+- Satu register hanya boleh punya satu shift `open`. Register dikunci saat cek dan
+  insert, sehingga dua pemanggil tidak bisa membuka shift bersamaan.
+- Shift hanya bisa dibuka oleh kontak staf (`ContactKind::Staff`) dan register harus
+  milik outlet yang disebut.
+- `expected_cash = opening_float + jumlah semua cash movement`.
+- `difference = counted_cash - expected_cash`; keduanya disimpan saat shift ditutup.
+- Shift yang sudah ditutup tidak menerima cash movement dan tidak bisa ditutup lagi.
+- Pengecekan order yang belum selesai dilakukan pemanggil, karena package ini tidak
+  bergantung pada package order.
+- Jumlah uang adalah integer minor unit; tidak ada floating point.
+
 ## Test
 
 ```sh
 cargo test -p jeruknipis-laravel --all-targets --features sqlite
 cargo clippy -p jeruknipis-laravel --all-targets --features sqlite -- -D warnings
+```
+
+## Instalasi
+
+Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+
+```toml
+[dependencies]
+jeruknipis-laravel = { path = "../jeruknipis-laravel-rust" }
 ```
