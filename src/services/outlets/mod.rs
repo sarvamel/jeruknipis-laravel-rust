@@ -3,6 +3,7 @@
 mod close_shift;
 mod create;
 mod find;
+mod integration;
 mod open_register;
 mod open_shift;
 mod record_cash;

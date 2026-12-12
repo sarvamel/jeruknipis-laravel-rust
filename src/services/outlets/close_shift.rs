@@ -3,6 +3,7 @@ use laravel::model::update;
 use laravel::time::Timestamp;
 
 use crate::error::{JerukError, JerukResult};
+use crate::events::ShiftClosed;
 use crate::models::{CashMovement, ShiftStatus};
 use crate::support::{ShiftSummary, cash};
 
@@ -63,6 +64,15 @@ impl Outlets {
         })
         .await;
 
-        crate::error::unpack(outcome)
+        let summary = crate::error::unpack(outcome)?;
+
+        ShiftClosed {
+            shift_id: summary.shift.id,
+            outlet_id: summary.shift.outlet_id,
+        }
+        .dispatch()
+        .await?;
+
+        Ok(summary)
     }
 }

@@ -17,12 +17,19 @@
 //! ```
 
 mod error;
+mod events;
+mod integration;
 mod models;
 mod provider;
 mod services;
 mod support;
 
 pub use error::{JerukError, JerukResult};
+pub use events::ShiftClosed;
+pub use integration::{
+    HasOutlet, HasRegister, HasShift, OUTLET_COLUMN, OUTLET_TABLE, OutletId, REGISTER_COLUMN, REGISTER_TABLE,
+    RegisterId, SHIFT_COLUMN, SHIFT_TABLE, ShiftId, outlet_column, register_column, shift_column,
+};
 pub use models::{CashCount, CashCountKind, CashMovement, CashMovementKind, Outlet, Register, Shift, ShiftStatus};
 pub use provider::JerukNipisServiceProvider;
 pub use services::outlets::Outlets;
