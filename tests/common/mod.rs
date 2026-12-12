@@ -1,14 +1,14 @@
-use jeruknipis_laravel::JerukNipisServiceProvider;
+use jeruknipis_laravel::JeruknipisServiceProvider;
 use laravel::foundation::{Application, ApplicationBuilder};
-use salakbali_laravel::SalakBaliServiceProvider;
+use salakbali_laravel::SalakbaliServiceProvider;
 
 /// Build the test application shared by the package's integration tests.
 pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
         .with_providers(|providers| {
-            providers.add(SalakBaliServiceProvider);
-            providers.add(JerukNipisServiceProvider);
+            providers.add(SalakbaliServiceProvider);
+            providers.add(JeruknipisServiceProvider);
         })
         .refresh_database();
 

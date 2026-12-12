@@ -7,11 +7,11 @@
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use jeruknipis_laravel::JerukNipisServiceProvider;
+//! use jeruknipis_laravel::JeruknipisServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(JerukNipisServiceProvider);
+//!         providers.add(JeruknipisServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -31,6 +31,6 @@ pub use integration::{
     RegisterId, SHIFT_COLUMN, SHIFT_TABLE, ShiftId, outlet_column, register_column, shift_column,
 };
 pub use models::{CashCount, CashCountKind, CashMovement, CashMovementKind, Outlet, Register, Shift, ShiftStatus};
-pub use provider::JerukNipisServiceProvider;
+pub use provider::JeruknipisServiceProvider;
 pub use services::outlets::Outlets;
 pub use support::{NewCashMovement, NewOutlet, NewRegister, OpenShift, ShiftSummary};

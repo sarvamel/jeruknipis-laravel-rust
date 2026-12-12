@@ -3,7 +3,7 @@
 Package Laravel for Rust untuk outlet, register, shift, dan kas.
 
 - Crate: `jeruknipis-laravel`
-- Provider: `JerukNipisServiceProvider`
+- Provider: `JeruknipisServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe
