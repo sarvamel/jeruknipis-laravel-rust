@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the outlet, register, shift, and cash tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("jeruk_outlets", |table| {
+        .create("jeruknipis_outlets", |table| {
             table.id();
             table.string("key").length(191).unique();
             table.string("name");
@@ -17,11 +17,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("jeruk_registers", |table| {
+        .create("jeruknipis_registers", |table| {
             table.id();
             table
                 .foreign_id("outlet_id")
-                .references("jeruk_outlets")
+                .references("jeruknipis_outlets")
                 .cascade_on_delete();
             table.string("key").length(191);
             table.string("name");
@@ -33,16 +33,16 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("jeruk_shifts", |table| {
+        .create("jeruknipis_shifts", |table| {
             table.id();
             table.string("key").length(191).unique();
             table
                 .foreign_id("outlet_id")
-                .references("jeruk_outlets")
+                .references("jeruknipis_outlets")
                 .cascade_on_delete();
             table
                 .foreign_id("register_id")
-                .references("jeruk_registers")
+                .references("jeruknipis_registers")
                 .cascade_on_delete();
             table.big_integer("staff_contact_id");
             table.string("status");
@@ -59,11 +59,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("jeruk_cash_counts", |table| {
+        .create("jeruknipis_cash_counts", |table| {
             table.id();
             table
                 .foreign_id("shift_id")
-                .references("jeruk_shifts")
+                .references("jeruknipis_shifts")
                 .cascade_on_delete();
             table.string("kind");
             table.big_integer("denomination");
@@ -75,11 +75,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("jeruk_cash_movements", |table| {
+        .create("jeruknipis_cash_movements", |table| {
             table.id();
             table
                 .foreign_id("shift_id")
-                .references("jeruk_shifts")
+                .references("jeruknipis_shifts")
                 .cascade_on_delete();
             table.string("kind");
             table.big_integer("amount");

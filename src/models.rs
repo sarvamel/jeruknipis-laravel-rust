@@ -76,7 +76,7 @@ impl CashMovementKind {
 }
 
 /// A place that sells to customers.
-#[model(table = "jeruk_outlets")]
+#[model(table = "jeruknipis_outlets")]
 pub struct Outlet {
     /// The primary key.
     pub id: i64,
@@ -102,7 +102,7 @@ pub struct Outlet {
 }
 
 /// A cash drawer inside an outlet.
-#[model(table = "jeruk_registers")]
+#[model(table = "jeruknipis_registers")]
 pub struct Register {
     /// The primary key.
     pub id: i64,
@@ -122,7 +122,7 @@ pub struct Register {
 }
 
 /// One staffed period on one register.
-#[model(table = "jeruk_shifts")]
+#[model(table = "jeruknipis_shifts")]
 pub struct Shift {
     /// The primary key.
     pub id: i64,
@@ -156,7 +156,7 @@ pub struct Shift {
 }
 
 /// One denomination count during a shift.
-#[model(table = "jeruk_cash_counts")]
+#[model(table = "jeruknipis_cash_counts")]
 pub struct CashCount {
     /// The primary key.
     pub id: i64,
@@ -173,7 +173,7 @@ pub struct CashCount {
 }
 
 /// One cash movement on a shift.
-#[model(table = "jeruk_cash_movements")]
+#[model(table = "jeruknipis_cash_movements")]
 pub struct CashMovement {
     /// The primary key.
     pub id: i64,

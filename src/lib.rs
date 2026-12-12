@@ -1,8 +1,8 @@
 //! Outlets, registers, shifts, and cash counts for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! Outlets live in `jeruk_outlets`, registers in `jeruk_registers`, shifts in
-//! `jeruk_shifts`, denomination counts in `jeruk_cash_counts`, and cash movements
-//! in `jeruk_cash_movements`. [`Outlets`] creates outlets and registers, opens
+//! Outlets live in `jeruknipis_outlets`, registers in `jeruknipis_registers`, shifts in
+//! `jeruknipis_shifts`, denomination counts in `jeruknipis_cash_counts`, and cash movements
+//! in `jeruknipis_cash_movements`. [`Outlets`] creates outlets and registers, opens
 //! shifts, records cash, and closes shifts with a cash reconciliation.
 //!
 //! ```no_run
