@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use jeruknipis_laravel::JerukNipisServiceProvider;
+use jeruknipis_laravel::JeruknipisServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(JerukNipisServiceProvider);
+            providers.add(JeruknipisServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

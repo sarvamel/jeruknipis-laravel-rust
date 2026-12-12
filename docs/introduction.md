@@ -4,16 +4,16 @@
 Laravel for Rust. Package ini menyimpan uang sebagai integer minor unit dan tidak
 mengetahui order atau pembayaran.
 
-Provider `JerukNipisServiceProvider` mendaftarkan migrasi package. Daftarkan provider
+Provider `JeruknipisServiceProvider` mendaftarkan migrasi package. Daftarkan provider
 di aplikasi:
 
 ```rust
 use laravel::Application;
-use jeruknipis_laravel::JerukNipisServiceProvider;
+use jeruknipis_laravel::JeruknipisServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(JerukNipisServiceProvider);
+        providers.add(JeruknipisServiceProvider);
     })
     .create();
 ```
