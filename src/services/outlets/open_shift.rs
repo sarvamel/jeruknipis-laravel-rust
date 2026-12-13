@@ -1,7 +1,7 @@
 use laravel::db::{self, Transaction};
 use laravel::model::create;
 use laravel::time::Timestamp;
-use salakbali_laravel::{Contact, ContactKind};
+use salakbali_laravel::{ContactId, ContactKind, Contacts};
 
 use crate::error::{JerukError, JerukResult};
 use crate::models::{Shift, ShiftStatus};
@@ -39,9 +39,8 @@ impl Outlets {
                 return Err(JerukError::RegisterInactive(register.id).into());
             }
 
-            let contact = Contact::query()
-                .filter(Contact::id.eq(input.staff_contact_id))
-                .first()
+            let contact = Contacts::new()
+                .find_by_id(ContactId::new(input.staff_contact_id))
                 .await?
                 .ok_or(JerukError::StaffNotFound(input.staff_contact_id))?;
 
