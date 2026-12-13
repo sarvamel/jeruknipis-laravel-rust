@@ -39,9 +39,11 @@ cargo clippy -p jeruknipis-laravel --all-targets --features sqlite -- -D warning
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-jeruknipis-laravel = { path = "../jeruknipis-laravel-rust" }
+jeruknipis-laravel = "0.1"
 ```
+
+Daftarkan `JeruknipisServiceProvider`; lihat `docs/installation.md` untuk langkah lengkap.
