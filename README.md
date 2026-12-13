@@ -18,6 +18,8 @@ Package Laravel for Rust untuk outlet, register, shift, dan kas.
 ## Aturan
 
 - Key outlet unik global; key register unik per outlet.
+- Outlet atau register dengan `active = false` menolak register baru dan shift baru.
+  `set_outlet_active` dan `set_register_active` mengubah flag tanpa menghapus riwayat.
 - Tarif pajak dan service charge adalah basis poin `0..=10000`.
 - Satu register hanya boleh punya satu shift `open`. Register dikunci saat cek dan
   insert, sehingga dua pemanggil tidak bisa membuka shift bersamaan.

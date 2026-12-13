@@ -7,6 +7,8 @@ mod integration;
 mod open_register;
 mod open_shift;
 mod record_cash;
+mod set_outlet_active;
+mod set_register_active;
 
 use crate::error::{JerukError, JerukResult};
 use crate::models::{Outlet, Register, Shift};

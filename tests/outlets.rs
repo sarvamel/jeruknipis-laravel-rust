@@ -228,3 +228,67 @@ async fn register_keys_are_unique_per_outlet(_app: Application) -> laravel::Resu
 
     Ok(())
 }
+
+#[laravel::test(app = common::create)]
+async fn deactivated_outlet_rejects_new_registers(_app: Application) -> laravel::Result<()> {
+    let outlet_id = outlet("kemang").await;
+
+    let deactivated = outlets().set_outlet_active(outlet_id, false).await?;
+    assert!(!deactivated.active);
+
+    let error = outlets()
+        .open_register(outlet_id, NewRegister::new("front", "Front"))
+        .await
+        .unwrap_err();
+
+    assert!(matches!(error, JerukError::OutletInactive(_)));
+
+    let reactivated = outlets().set_outlet_active(outlet_id, true).await?;
+    assert!(reactivated.active);
+
+    register(outlet_id, "front").await;
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivated_register_rejects_new_shifts(_app: Application) -> laravel::Result<()> {
+    let outlet_id = outlet("kemang").await;
+    let register_id = register(outlet_id, "front").await;
+    let staff_id = staff().await;
+
+    let deactivated = outlets().set_register_active(register_id, false).await?;
+    assert!(!deactivated.active);
+
+    let error = outlets()
+        .open_shift(OpenShift::new("shift-1", outlet_id, register_id, staff_id, 0))
+        .await
+        .unwrap_err();
+
+    assert!(matches!(error, JerukError::RegisterInactive(_)));
+
+    outlets().set_register_active(register_id, true).await?;
+    outlets()
+        .open_shift(OpenShift::new("shift-1", outlet_id, register_id, staff_id, 0))
+        .await?;
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivated_outlet_rejects_new_shifts(_app: Application) -> laravel::Result<()> {
+    let outlet_id = outlet("kemang").await;
+    let register_id = register(outlet_id, "front").await;
+    let staff_id = staff().await;
+
+    outlets().set_outlet_active(outlet_id, false).await?;
+
+    let error = outlets()
+        .open_shift(OpenShift::new("shift-1", outlet_id, register_id, staff_id, 0))
+        .await
+        .unwrap_err();
+
+    assert!(matches!(error, JerukError::OutletInactive(_)));
+
+    Ok(())
+}

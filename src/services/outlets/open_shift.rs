@@ -31,6 +31,14 @@ impl Outlets {
                 .into());
             }
 
+            if !outlet.active {
+                return Err(JerukError::OutletInactive(outlet.id).into());
+            }
+
+            if !register.active {
+                return Err(JerukError::RegisterInactive(register.id).into());
+            }
+
             let contact = Contact::query()
                 .filter(Contact::id.eq(input.staff_contact_id))
                 .first()
