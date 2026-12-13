@@ -12,6 +12,11 @@ impl Outlets {
     /// The key is unique within the outlet; another outlet may reuse it.
     pub async fn open_register(&self, outlet_id: i64, input: NewRegister) -> JerukResult<Register> {
         let outlet = outlet(outlet_id).await?;
+
+        if !outlet.active {
+            return Err(JerukError::OutletInactive(outlet.id));
+        }
+
         let key = normalize_key(&input.key)?;
         let name = normalize_name(&input.name)?;
 

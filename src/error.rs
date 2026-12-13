@@ -43,6 +43,12 @@ pub enum JerukError {
     /// No register has this ID.
     #[error("register {0} does not exist")]
     RegisterNotFound(i64),
+    /// The outlet is inactive.
+    #[error("outlet {0} is inactive")]
+    OutletInactive(i64),
+    /// The register is inactive.
+    #[error("register {0} is inactive")]
+    RegisterInactive(i64),
     /// The register belongs to another outlet.
     #[error("register {register} belongs to outlet {actual}, not outlet {expected}")]
     RegisterOutletMismatch {
