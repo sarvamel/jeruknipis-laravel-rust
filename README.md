@@ -5,7 +5,7 @@ Outlets, registers, shifts, and cash reconciliation for
 minor units and keeps the cash history of every shift. It does not know about orders, payments,
 product prices, or staff schedules.
 
-- Crate: `jeruknipis-laravel` `0.1.1` (commit `2d1453c`, no tag)
+- Crate: `jeruknipis-laravel` `0.1.8` (commit `2d1453c`, no tag)
 - Provider: `JeruknipisServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 - Tables: `jeruknipis_outlets`, `jeruknipis_registers`, `jeruknipis_shifts`,
@@ -282,8 +282,8 @@ contract and retry rules are in [docs/errors.md](docs/errors.md).
   changes.
 - The tax rate and the service charge are validated separately. Their sum can exceed 10,000 basis
   points.
-- `CHANGELOG.md` stops at `0.1.0` while the crate is `0.1.1`. Activation and the typed contact
-  lookup are not listed there. Treat the source as the contract.
+- `CHANGELOG.md` records `0.1.8` and `0.1.0`; it has no `0.1.1` entry. Activation and the typed
+  contact lookup are not listed there. Treat the source as the contract.
 
 ## Tests
 
@@ -301,13 +301,13 @@ formatting and Clippy are clean. PostgreSQL and MySQL were not run locally; CI c
 
 | Item | Value |
 | --- | --- |
-| Crate | `0.1.1` |
+| Crate | `0.1.8` |
 | Rust | 1.99 or newer, edition 2024 |
 | Framework | `laravel-rust` 0.3.0 |
 | Database | SQLite, PostgreSQL, MySQL |
 | Features | `sqlite`, `postgres`, `mysql` |
 
-The package version is `0.1.1` ([`Cargo.toml:1-5`](Cargo.toml#L1-L5)). See
+The package version is `0.1.8` ([`Cargo.toml:1-5`](Cargo.toml#L1-L5)). See
 [docs/compatibility.md](docs/compatibility.md) for the CI matrix and version notes.
 
 ## Documentation

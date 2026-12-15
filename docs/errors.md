@@ -3,7 +3,7 @@
 Every package operation returns `JerukResult<T>`, which is `Result<T, JerukError>`. This page
 lists every variant, where it is raised, what to do, and which failures are safe to retry.
 
-Package `jeruknipis-laravel` `0.1.1`, analyzed `2026-12-14`.
+Package `jeruknipis-laravel` `0.1.8`, analyzed `2026-12-14`.
 
 ## Variants
 

@@ -1,6 +1,6 @@
 # Installation
 
-This page installs `jeruknipis-laravel` `0.1.1` in a Laravel for Rust `0.3.0` application and
+This page installs `jeruknipis-laravel` `0.1.8` in a Laravel for Rust `0.3.0` application and
 proves the integration with a migration and a test run.
 
 ## Requirements
@@ -9,9 +9,9 @@ proves the integration with a migration and a test run.
 | --- | --- |
 | Rust | 1.99 or newer, edition 2024 |
 | Framework | `laravel-rust` 0.3.0 |
-| Package | `jeruknipis-laravel` 0.1.1 |
+| Package | `jeruknipis-laravel` 0.1.8 |
 | Database | SQLite, PostgreSQL, or MySQL |
-| Peer packages | `salakbali-laravel` 0.1.0, `dukupalembang-laravel` 0.1.0 |
+| Peer packages | `salakbali-laravel` 0.1.8, `dukupalembang-laravel` 0.1.8 |
 
 The manifest declares `edition = "2024"` and `rust-version = "1.99"`
 ([`Cargo.toml:1-5`](../Cargo.toml#L1-L5)). CI also runs a dedicated MSRV job on Rust 1.99.0

@@ -2,7 +2,7 @@
 
 This page runs the daily outlet workflow: create an outlet, open a register, open a shift,
 record cash, and close the shift with a reconciliation. Every example targets
-`jeruknipis-laravel` `0.1.1` on `laravel-rust` 0.3.0.
+`jeruknipis-laravel` `0.1.8` on `laravel-rust` 0.3.0.
 
 The examples assume `Outlets::new()` is available as `outlets` and that the providers from
 [installation.md](installation.md) are registered.
