@@ -2,7 +2,7 @@
 
 This page describes the package internals: the crate map, the schema, the write paths, the
 concurrency guards, the event boundary, and the dependency direction. It targets
-`jeruknipis-laravel` `0.1.1` at commit `2d1453c`.
+`jeruknipis-laravel` `0.1.8` at commit `2d1453c`.
 
 ## Crate map
 
@@ -284,8 +284,8 @@ conversion, then fail the downcast.
 consumer application
   └── jeruknipis-laravel
         ├── laravel-rust 0.3.0
-        ├── salakbali-laravel 0.1.0
-        ├── dukupalembang-laravel 0.1.0
+        ├── salakbali-laravel 0.1.8
+        ├── dukupalembang-laravel 0.1.8
         ├── serde 1
         └── thiserror 2
 ```

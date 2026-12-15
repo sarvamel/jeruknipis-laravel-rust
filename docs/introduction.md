@@ -5,7 +5,7 @@ shifts, and a cash reconciliation at closing. It stores money as integer minor u
 example rupiah with no decimals or cents as one hundredth of a unit. It does not process
 orders, payments, product prices, or staff schedules.
 
-Package `jeruknipis-laravel` `0.1.1` (commit `2d1453c`, no tag), Rust `1.99`, analyzed
+Package `jeruknipis-laravel` `0.1.8` (commit `2d1453c`, no tag), Rust `1.99`, analyzed
 `2026-12-14`.
 
 ## Who this is for
